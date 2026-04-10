@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+{% block title %}Real Club de Regatas Galicia - Fundado en 1902{% endblock %}
+
+{% block content %}
+<!-- HEADER -->
+<div id="site-header">
+  <div class="header-inner">
+    <div class="header-logo" onclick="openLightbox('/static/img/logo-rcrg.png','Grímpola RCRG')">
+      <img src="/static/img/logo-rcrg.png" alt="Grímpola RCRG" />
+      <div class="header-logo-text">
+        <h1>Real Club de Regatas Galicia</h1>
+        <p>Fundado en 1902</p>
+      </div>
+    </div>
+    <nav class="desktop-nav">
+      <button onclick="navScrollTo('inicio')" data-section="inicio" class="active">Inicio</button>
+      <button onclick="navScrollTo('historia')" data-section="historia">Historia</button>
+      <button onclick="navScrollTo('galeria')" data-section="galeria">Galería</button>
+      <button onclick="navScrollTo('regatas')" data-section="regatas">Regatas</button>
+      <button onclick="navScrollTo('noticias')" data-section="noticias">Noticias</button>
+      <button onclick="navScrollTo('convenios')" data-section="convenios">Convenios</button>
+      <button onclick="navScrollTo('contacto')" data-section="contacto">Contacto</button>
+    </nav>
+    <button class="header-mobile-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  </div>
+  <div id="mobile-nav" class="mobile-nav">
+    <button onclick="navScrollTo('inicio');toggleMobileMenu()">Inicio</button>
+    <button onclick="navScrollTo('historia');toggleMobileMenu()">Historia</button>
+    <button onclick="navScrollTo('galeria');toggleMobileMenu()">Galería</button>
+    <button onclick="navScrollTo('regatas');toggleMobileMenu()">Regatas</button>
+    <button onclick="navScrollTo('noticias');toggleMobileMenu()">Noticias</button>
+    <button onclick="navScrollTo('convenios');toggleMobileMenu()">Convenios</button>
+    <button onclick="navScrollTo('contacto');toggleMobileMenu()">Contacto</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1>Real Club de Regatas<span>Galicia</span></h1>
+      <p class="founded">Fundado en 1902</p>
+      <p class="sub">El Club Náutico más antiguo de Galicia</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="navScrollTo('historia')">Nuestra Historia</button>
+        <button class="btn-outline" onclick="navScrollTo('contacto')">Contactar</button>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h2>Información del Club</h2>
+      <div class="info-row">
+        <div class="info-icon">&#128336;</div>
+        <div>
+          <div class="info-title">Horario</div>
+          <div class="info-text">Mañana: 12–14:30 h · Tarde: 16–20 h</div>
+          <div class="info-text">Viernes y sábado hasta 21:00 h</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">&#128205;</div>
+        <div>
+          <div class="info-title">Dirección</div>
+          <div class="info-text">Avenida de la Marina, 74 · 36600 Vilagarcía de Arousa</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">&#128222;</div>
+        <div>
+          <div class="info-title">Teléfono</div>
+          <div class="info-text">986 500 123 / 610 926 126</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">&#9993;</div>
+        <div>
+          <div class="info-title">Email</div>
+          <a href="mailto:correo@rcrgalicia.com" class="info-text" style="color:#bfdbfe">correo@rcrgalicia.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="galeria"><div class="container">
+  <div class="section-header">
+    <h2>Galería</h2><div class="underline-bar"></div>
+  </div>
+  <div class="gallery-grid">
+    {% for img in gallery %}
+    <div class="gallery-item" onclick="openLightbox('{{ img.image_url }}','{{ img.title }}')">
+      <img src="{{ img.image_url }}" alt="{{ img.title }}" loading="lazy" />
+    </div>
+    {% endfor %}
+  </div>
+</div></section>
+
+<!-- REGATTAS -->
+<section id="regatas"><div class="container">
+  <div class="section-header" style="color:#fff">
+    <h2 style="color:#fff">Regatas</h2><div class="underline-bar" style="background:#fff"></div>
+  </div>
+  <div class="year-tabs">
+    <button class="year-tab active" data-year="2026" onclick="showYear('2026')">2026</button>
+    <button class="year-tab" data-year="2025" onclick="showYear('2025')">2025</button>
+  </div>
+  <div class="regatta-year regattas-grid" data-year="2026">
+    {% for r in regattas_2026 %}
+    <div class="regatta-card">
+      {% if r.image_url %}<img src="{{ r.image_url }}" alt="{{ r.name }}" loading="lazy" style="width:100%;max-height:200px;object-fit:contain;background:#1a3a5c;">{% endif %}
+      <div class="regatta-card-body">
+        <h3>{{ r.name }}</h3>
+        <p class="regatta-date">📅 {{ r.date.strftime('%d/%m/%Y') if r.date else '' }}{% if r.date_end %} – {{ r.date_end.strftime('%d/%m/%Y') }}{% endif %}
+          {% if r.disputed %}<span style="background:rgba(255,255,255,.2);padding:2px 8px;border-radius:4px;font-size:.75rem;margin-left:8px">Disputada</span>{% endif %}
+        </p>
+        <p class="regatta-desc">{{ r.description }}</p>
+        <div class="regatta-btns">
+          {% if r.results_url %}<a href="{{ r.results_url }}" target="_blank" class="btn-white">Resultados</a>{% endif %}
+          {% if r.registration_url %}<a href="{{ r.registration_url }}" target="_blank" class="btn-bordered">Inscripción</a>{% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="regatta-year regattas-grid" data-year="2025" style="display:none">
+    {% for r in regattas_2025 %}
+    <div class="regatta-card">
+      {% if r.image_url %}<img src="{{ r.image_url }}" alt="{{ r.name }}" loading="lazy" style="width:100%;max-height:200px;object-fit:contain;background:#1a3a5c;">{% endif %}
+      <div class="regatta-card-body">
+        <h3>{{ r.name }}</h3>
+        <p class="regatta-date">📅 {{ r.date.strftime('%d/%m/%Y') if r.date else '' }}
+          {% if r.disputed %}<span style="background:rgba(255,255,255,.2);padding:2px 8px;border-radius:4px;font-size:.75rem;margin-left:8px">Disputada</span>{% endif %}
+        </p>
+        <p class="regatta-desc">{{ r.description }}</p>
+        <div class="regatta-btns">
+          {% if r.results_url %}<a href="{{ r.results_url }}" target="_blank" class="btn-white">Resultados</a>{% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div></section>
+
+<!-- NEWS -->
+<section id="noticias"><div class="container">
+  <div class="section-header">
+    <h2>Noticias</h2><div class="underline-bar"></div>
+  </div>
+  <div class="news-grid">
+    {% for n in news %}
+    <article class="news-card">
+      {% if n.image_url %}<img src="{{ n.image_url }}" alt="{{ n.title }}" loading="lazy">{% endif %}
+      <div class="news-card-body">
+        <div class="news-date">{{ n.publish_date.strftime('%d/%m/%Y') if n.publish_date else '' }}</div>
+        <h3>{{ n.title }}</h3>
+        <p class="news-content">{{ n.content }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div></section>
+
+<!-- CONVENIOS -->
+<section id="convenios"><div class="container">
+  <div class="section-header">
+    <h2>Convenios de Reciprocidad</h2><div class="underline-bar"></div>
+    {% if convenios %}
+    <p>{{ convenios.content.split('\n')[0] }}</p>
+    {% endif %}
+  </div>
+  {% if convenios %}
+  <div class="convenios-grid">
+    {% for line in convenios.content.split('\n')[1:] %}
+    {% if '|' in line %}
+    {% set parts = line.split('|') %}
+    <div class="convenio-item">
+      <div class="convenio-icon">🤝</div>
+      <div class="convenio-link"><a href="{{ parts[1] }}" target="_blank" rel="noopener">{{ parts[0] }}</a></div>
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+</div></section>
+
+<!-- CONTACT -->
+<section id="contacto"><div class="container">
+  <div class="section-header">
+    <h2>Contacto</h2><div class="underline-bar"></div>
+  </div>
+  <div class="contact-layout">
+    <div>
+      <div class="contact-info-box">
+        <h3>Información de Contacto</h3>
+        <div class="cinfo-row"><div class="cinfo-icon">📍</div>
+          <div><div class="cinfo-label">Dirección</div><div class="cinfo-text">Avenida de la Marina, 74 · 36600 Vilagarcía de Arousa</div></div>
+        </div>
+        <div class="cinfo-row"><div class="cinfo-icon">📞</div>
+          <div><div class="cinfo-label">Teléfono</div><div class="cinfo-text">986 500 123 / 610 926 126</div></div>
+        </div>
+        <div class="cinfo-row"><div class="cinfo-icon">✉️</div>
+          <div><div class="cinfo-label">Email</div><div class="cinfo-text"><a href="mailto:correo@rcrgalicia.com">correo@rcrgalicia.com</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-box">
+      <h3>Envíanos un mensaje</h3>
+      <form action="/contact" method="POST">
+        <div class="form-row">
+          <div class="form-group"><label>Nombre</label><input name="name" type="text" placeholder="Tu nombre" required /></div>
+          <div class="form-group"><label>Email</label><input name="email" type="email" placeholder="tu@email.com" required /></div>
+        </div>
+        <div class="form-group"><label>Asunto</label><input name="subject" type="text" placeholder="Asunto" required /></div>
+        <div class="form-group"><label>Mensaje</label><textarea name="message" rows="5" required></textarea></div>
+        <button type="submit" class="btn-submit">Enviar Mensaje</button>
+      </form>
+    </div>
+  </div>
+</div></section>
+
+<!-- SPONSORS -->
+<section id="patrocinadores"><div class="container sponsors-section">
+  <h2>Patrocinadores</h2><div class="underline-bar"></div>
+  <div class="sponsors-track-wrapper">
+    <div class="sponsors-track">
+      {% for s in sponsors %}
+      <div class="sponsor-card"><img src="{{ s.image_url }}" alt="{{ s.name }}"></div>
+      {% endfor %}
+      {% for s in sponsors %}
+      <div class="sponsor-card"><img src="{{ s.image_url }}" alt="{{ s.name }}"></div>
+      {% endfor %}
+    </div>
+  </div>
+</div></section>
+
+<!-- FOOTER -->
+<footer><div class="container">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-escudo-wrap">
+        <div class="footer-escudo"><img src="/static/img/escudo-rcrg.png" alt="Escudo RCRG" /></div>
+        <div class="footer-brand-text"><h3>Real Club de Regatas</h3><p>Galicia</p></div>
+      </div>
+      <p class="footer-desc">El Club Náutico más antiguo de Galicia, fundado en 1902.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><span>Avenida de la Marina, 74</span></li>
+        <li><span>36600 Vilagarcía de Arousa</span></li>
+        <li><a href="mailto:correo@rcrgalicia.com">correo@rcrgalicia.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© {{ now.year }} Real Club de Regatas Galicia. Todos los derechos reservados.</p>
+  </div>
+</div></footer>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()" />
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => showYear('2026'));
+</script>
+{% endblock %}

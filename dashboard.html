@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Admin — RCRG{% endblock %}
+{% block content %}
+<div style="max-width:1100px;margin:40px auto;padding:0 1rem">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem">
+    <h1 style="font-size:1.8rem;font-weight:800">Panel de Administración</h1>
+    <a href="/logout" style="color:#dc2626;font-size:.9rem">Cerrar sesión</a>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem;margin-bottom:3rem">
+    {% for label, value, link, color in [
+      ('Regatas', stats.regattas, '/admin/regattas', '#1a5276'),
+      ('Noticias', stats.news, '/admin/news', '#16a34a'),
+      ('Galería', stats.gallery, '/admin/gallery', '#7c3aed'),
+      ('Mensajes sin leer', stats.messages, '/admin/messages', '#dc2626'),
+      ('Patrocinadores', stats.sponsors, '/admin/sponsors', '#d97706'),
+    ] %}
+    <a href="{{ link }}" style="background:#f9fafb;border-radius:12px;padding:1.5rem;text-align:center;text-decoration:none;border:1px solid #e5e7eb;display:block">
+      <div style="font-size:2rem;font-weight:800;color:{{ color }}">{{ value }}</div>
+      <div style="color:#6b7280;font-size:.875rem;margin-top:4px">{{ label }}</div>
+    </a>
+    {% endfor %}
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem">
+    {% for label, link in [
+      ('Gestionar Regatas', '/admin/regattas'),
+      ('Gestionar Noticias', '/admin/news'),
+      ('Gestionar Galería', '/admin/gallery'),
+      ('Mensajes de contacto', '/admin/messages'),
+      ('Patrocinadores', '/admin/sponsors'),
+      ('Contenido del sitio', '/admin/content'),
+    ] %}
+    <a href="{{ link }}" style="background:#1a5276;color:#fff;padding:12px 20px;border-radius:8px;text-align:center;font-weight:600;font-size:.9rem;text-decoration:none">{{ label }}</a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
